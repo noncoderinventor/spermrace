@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sperm Race — Branching Route Prototype</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div><strong>SPERM RACE</strong><span class="subtitle"> branching-route prototype</span></div>
+      <div id="raceStatus">Preparing race…</div>
+    </header>
+    <main>
+      <section class="game-wrap">
+        <div id="game"></div>
+        <div class="hud">
+          <div class="hud-card"><span>POSITION</span><b id="position">1 / 20</b></div>
+          <div class="hud-card"><span>PROGRESS</span><b id="progress">0%</b></div>
+          <div class="hud-card"><span>RACE TIME</span><b id="time">0.0s</b></div>
+        </div>
+        <div id="junctionPanel" class="panel hidden">
+          <h2>Choose your route</h2>
+          <p>Look at the clues, then choose a tunnel. Its final destination is hidden.</p>
+          <div class="choices">
+            <button data-choice="0"><strong>← LEFT</strong><span id="clue0">A faint blue current</span></button>
+            <button data-choice="1"><strong>↑ STRAIGHT</strong><span id="clue1">A distant glow</span></button>
+            <button data-choice="2"><strong>→ RIGHT</strong><span id="clue2">Shapes moving ahead</span></button>
+          </div>
+        </div>
+        <div id="resultPanel" class="panel hidden">
+          <h2 id="resultTitle">RACE OVER</h2>
+          <p id="resultText"></p>
+          <div id="resultStats"></div>
+          <button id="playAgain" class="primary">Race again</button>
+        </div>
+        <div class="ability-bar">
+          <button id="boostBtn">Speed boost <span id="boostMeter">READY</span></button>
+          <button id="staminaBtn">Stamina <span id="staminaMeter">READY</span></button>
+          <button id="pauseBtn">Pause</button>
+        </div>
+      </section>
+      <aside class="instructions">
+        <h2>How to play</h2>
+        <p>Swim through a randomly generated network of branching tunnels. At each junction, choose left, straight or right.</p>
+        <ul>
+          <li>Find the <b>egg</b> to win.</li>
+          <li>Toilet, mouth and condom routes end the race.</li>
+          <li>AI racers choose their own paths.</li>
+          <li>Clues are hints, not guarantees.</li>
+          <li>Use Speed Boost and Stamina when useful.</li>
+        </ul>
+        <p class="note">This is a playable prototype with abstract, non-graphic destination illustrations. The route logic and game loop are ready to extend with custom art and cinematic scenes.</p>
+        <button id="newRace" class="secondary">Generate new race</button>
+      </aside>
+    </main>
+    <footer>Prototype build · Three.js + Vite</footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
